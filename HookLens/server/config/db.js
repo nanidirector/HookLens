@@ -21,6 +21,9 @@ function connectDB(env = process.env) {
         user: env.DB_USER,
         password: env.DB_PASSWORD || '',
         database: env.DB_NAME,
+        allowPublicKeyRetrieval: env.NODE_ENV !== 'production' &&
+    env.DB_HOST === '127.0.0.1' &&
+    env.DB_SSL === 'false',
         ssl: tls ? {
             rejectUnauthorized: true,
             verifyIdentity: true,
