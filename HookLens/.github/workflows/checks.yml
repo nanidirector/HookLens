@@ -1,0 +1,22 @@
+name: Check HookLens
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  unit-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm run setup
+      - run: npm test
+      - name: Check the standalone client build
+        working-directory: client
+        env:
+          VERCEL: "1"
+          API_ORIGIN: https://api.example.org
+        run: npm run build

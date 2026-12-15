@@ -1,0 +1,17 @@
+{
+  "name": "hooklens",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "setup": "npm ci --prefix server && npm ci --prefix client && npm run build",
+    "build": "npm run build --prefix client",
+    "migrate": "npm run migrate --prefix server",
+    "start": "npm start --prefix server",
+    "test": "npm test --prefix server && npm test --prefix client",
+    "test:mysql": "npm run test:mysql --prefix server",
+    "demo": "npm run preview --prefix client"
+  }
+}
