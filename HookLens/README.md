@@ -1,3 +1,4 @@
+[![Live Demo](https://img.shields.io/badge/Live_Demo-HookLens-22c55e?style=for-the-badge)](https://hooklens-sf2q.onrender.com/)
 # HookLens
 
 **A webhook inbox for debugging test integrations.** Create a receiver, inspect a delivery, compare two JSON payloads, and simulate how a sender reacts to an HTTP error.
